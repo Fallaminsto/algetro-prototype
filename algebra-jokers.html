@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Algebra Jokers</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" />
+    <style>
+      :root {
+        --bg: #2b5a52;
+        --pan: #1b2a2d;
+        --pan2: #26393c;
+        --ink: #f3eedd;
+        --mute: #9db8b0;
+        --chip: #0a8cff;
+        --mult: #ff5a4e;
+        --gold: #f5b247;
+        --card: #f7f1e1;
+        --ok: #5fd08a;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #1f4540;
+          --pan: #141f22;
+          --pan2: #1d2c2f;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #1f4540;
+        --pan: #141f22;
+        --pan2: #1d2c2f;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Pixelify Sans", "Courier New", monospace;
+        min-height: 100vh;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background:
+          radial-gradient(circle at 20% 30%, #c4463c66, transparent 45%),
+          radial-gradient(circle at 80% 70%, #2c8c8066, transparent 50%);
+        animation: sw 14s ease-in-out infinite alternate;
+      }
+      @keyframes sw {
+        to {
+          transform: scale(1.35) rotate(10deg);
+        }
+      }
+      .g {
+        display: grid;
+        grid-template-columns: 230px 1fr;
+        gap: 10px;
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 10px;
+      }
+      @media (max-width: 720px) {
+        .g {
+          grid-template-columns: 1fr;
+        }
+      }
+      .sb {
+        background: var(--pan);
+        border: 3px solid #0008;
+        border-radius: 10px;
+        padding: 8px;
+        margin-bottom: 8px;
+      }
+      .bh {
+        border-radius: 6px;
+        padding: 6px 8px;
+        color: #fff;
+        font-weight: bold;
+        font-size: 18px;
+        text-shadow: 0 2px #0006;
+      }
+      .mu {
+        color: var(--mute);
+        font-size: 13px;
+      }
+      .num {
+        font-size: 26px;
+        font-weight: bold;
+      }
+      .cm {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 4px;
+      }
+      .cm div {
+        flex: 1;
+        border-radius: 6px;
+        padding: 6px;
+        font-size: 24px;
+        font-weight: bold;
+        min-height: 42px;
+      }
+      .cb {
+        background: var(--chip);
+        text-align: right;
+      }
+      .mb {
+        background: var(--mult);
+        text-align: left;
+      }
+      .st {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .st.q4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .st > div {
+        background: var(--pan2);
+        border-radius: 8px;
+        padding: 6px;
+        text-align: center;
+      }
+      .gold {
+        color: var(--gold);
+      }
+      .area {
+        min-width: 0;
+      }
+      .pan {
+        background: var(--pan);
+        border: 3px solid #0008;
+        border-radius: 12px;
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+      .pan h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+        color: var(--gold);
+      }
+      .jr {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        min-height: 96px;
+      }
+      .jk {
+        width: 128px;
+        background: #3a2352;
+        border: 3px solid #b07df0;
+        border-radius: 10px;
+        padding: 6px;
+        font-size: 12px;
+        line-height: 1.25;
+      }
+      .jk b {
+        display: block;
+        font-size: 15px;
+        color: #e2c9ff;
+      }
+      .jk .f {
+        color: var(--gold);
+        margin: 2px 0;
+        font-size: 14px;
+      }
+      .jk.un {
+        border-color: var(--gold);
+        cursor: pointer;
+        animation: pl 1.2s infinite alternate;
+      }
+      .jk.ja {
+        opacity: 0.5;
+      }
+      @keyframes pl {
+        to {
+          box-shadow: 0 0 12px var(--gold);
+        }
+      }
+      .hand,
+      .xr {
+        display: flex;
+        gap: 7px;
+        justify-content: center;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .hand {
+        padding: 14px 0;
+        min-height: 130px;
+      }
+      .xr {
+        min-height: 110px;
+        padding: 6px;
+      }
+      .pc {
+        width: 68px;
+        height: 94px;
+        background: var(--card);
+        color: #1d1a22;
+        border-radius: 8px;
+        border: 2px solid #000a;
+        box-shadow: 0 3px 0 #0007;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.15s;
+        line-height: 1;
+      }
+      .pc:hover {
+        transform: translateY(-5px);
+      }
+      .pc.tv {
+        background: #d9c6ff;
+      }
+      .pc.tk {
+        background: #ffd6a0;
+      }
+      .pc .tl {
+        font-size: 9px;
+        font-weight: normal;
+        margin-top: 6px;
+        letter-spacing: 1px;
+        opacity: 0.7;
+      }
+      .pc.act {
+        transform: translateY(-22px) scale(1.12);
+        box-shadow: 0 0 16px var(--gold);
+      }
+      .slot {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #0006;
+        border: 3px dashed var(--mute);
+        color: var(--ink);
+        font-size: 24px;
+        padding: 0;
+        box-shadow: none;
+      }
+      .slot.on {
+        border-color: var(--gold);
+        background: #f5b24733;
+      }
+      .slot.set {
+        border-style: solid;
+        background: var(--chip);
+      }
+      button {
+        font-family: inherit;
+        font-size: 18px;
+        font-weight: bold;
+        border: 0;
+        border-radius: 8px;
+        padding: 10px 18px;
+        color: #fff;
+        cursor: pointer;
+        box-shadow: 0 4px 0 #0006;
+        text-shadow: 0 2px #0005;
+      }
+      button:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 #0006;
+      }
+      button:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .bp {
+        background: #0a8cff;
+      }
+      .bd {
+        background: #e0453a;
+      }
+      .bo {
+        background: #e8922c;
+      }
+      .bg {
+        background: #3da66a;
+      }
+      .bx {
+        background: #5b6b70;
+      }
+      .opb {
+        font-size: 24px;
+        min-width: 64px;
+      }
+      .ctr {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .bc {
+        flex: 1;
+        min-width: 170px;
+        background: var(--pan2);
+        border-radius: 10px;
+        padding: 10px;
+        border: 3px solid #0008;
+      }
+      .bc.dim {
+        opacity: 0.45;
+      }
+      .ln {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .led div {
+        font-size: 14px;
+        border-bottom: 1px dashed #ffffff22;
+        padding: 2px 0;
+      }
+      .ok {
+        color: var(--ok);
+      }
+      .no {
+        color: #ff8a7e;
+      }
+      .q {
+        font-size: 26px;
+        margin: 8px 0;
+        color: var(--gold);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+    <script>
+      const { useState } = React,
+        h = React.createElement;
+      const D = (c, p, ...k) => h("div", Object.assign({ className: c }, p), ...k);
+      const OPS = ["+", "−", "×", "÷"],
+        BASE = { "+": 1, "−": 1, "×": 1, "÷": 1 };
+      const OPN = {
+        "+": "Add: done last, left to right",
+        "−": "Subtract: done last, left to right",
+        "×": "Multiply: done before + and −",
+        "÷": "Divide: done before + and −, never by 0",
+      };
+      const TG = [300, 450, 600, 1000, 1500, 2000, 2500, 3800, 5500];
+      const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+      const shuf = (a) => [...a].sort(() => Math.random() - 0.5);
+      const lab = (c) => (c.t === "v" ? "x" : c.t === "k" ? `${c.a}x` : `${c.n}`);
+      const cval = (c, X) => (c.t === "v" ? X : c.t === "k" ? c.a * X : c.n);
+      const r2 = (v) => Math.round(v * 100) / 100;
+      const newDeck = () => {
+        const d = [];
+        let i = 0;
+        for (let n = 0; n < 8; n++) d.push({ t: "v", id: i++ });
+        for (let a = 2; a <= 5; a++) for (let r = 0; r < 3; r++) d.push({ t: "k", a, id: i++ });
+        for (let n = 1; n <= 9; n++) for (let r = 0; r < 3; r++) d.push({ t: "c", n, id: i++ });
+        return shuf(d);
+      };
+      const BOSS = [
+        ["The Water", "water", "Start with 0 discards"],
+        ["The Mist", "mist", "× connectors are unavailable"],
+        ["The Flint", "flint", "Base Chips and Mult are halved"],
+      ];
+      const BL = (b) => {
+        const a = Math.floor(b / 3),
+          k = b % 3;
+        return {
+          k,
+          name: k < 2 ? ["Small Blind", "Big Blind"][k] : BOSS[a][0],
+          boss: k === 2 ? BOSS[a][1] : null,
+          desc: k < 2 ? "No special effect" : BOSS[a][2],
+          target: TG[b],
+          rew: [3, 4, 5][k],
+          col: ["#4a7fd6", "#e8922c", "#d6453d"][k],
+        };
+      };
+      function evalEx(vals, cn) {
+        const v = [...vals],
+          o = [...cn],
+          lines = [];
+        for (let i = 0; i < o.length; ) {
+          if (o[i] === "×" || o[i] === "÷") {
+            if (o[i] === "÷" && v[i + 1] === 0) {
+              lines.push(`× ÷ first: ${v[i]} ÷ 0 is undefined`);
+              return { bad: true, res: 0, lines };
+            }
+            const r = r2(o[i] === "×" ? v[i] * v[i + 1] : v[i] / v[i + 1]);
+            lines.push(`× ÷ first: ${v[i]} ${o[i]} ${v[i + 1]} = ${r}`);
+            v.splice(i, 2, r);
+            o.splice(i, 1);
+          } else i++;
+        }
+        let res = v[0];
+        o.forEach((p, i) => {
+          const nx = r2(p === "+" ? res + v[i + 1] : res - v[i + 1]);
+          lines.push(`Then + − left to right: ${res} ${p} ${v[i + 1]} = ${nx}`);
+          res = nx;
+        });
+        return { bad: false, res, lines };
+      }
+      const JK = [
+        {
+          id: "const",
+          name: "Constant",
+          cost: 2,
+          lo: 2,
+          hi: 5,
+          d: "y = k, so +k Mult",
+          v: "A constant never changes",
+          f: (c, k) => ({ m: k, t: `y = k = ${k}, so +${k} Mult` }),
+        },
+        {
+          id: "lin",
+          name: "Linear",
+          cost: 5,
+          lo: 1,
+          hi: 3,
+          d: "+(kx + 1) Mult",
+          v: "x = hands left",
+          f: (c, k) => {
+            const x = c.hands;
+            return {
+              m: k * x + 1,
+              t: `k = ${k}, x = ${x}: ${k}(${x}) + 1 = ${k * x + 1} Mult`,
+            };
+          },
+        },
+        {
+          id: "quad",
+          name: "Quadratic",
+          cost: 6,
+          lo: 1,
+          hi: 2,
+          d: "+kx² Mult",
+          v: "x = discards left",
+          f: (c, k) => {
+            const x = c.discs;
+            return {
+              m: k * x * x,
+              t: `k = ${k}, x = ${x}: ${k}(${x}²) = ${k * x * x} Mult`,
+            };
+          },
+        },
+        {
+          id: "exp",
+          name: "Compound",
+          cost: 7,
+          lo: 1,
+          hi: 3,
+          d: "×(1 + k/10)ˣ Mult",
+          v: "x = Jokers owned",
+          f: (c, k) => {
+            const x = c.jn,
+              y = r2((1 + k / 10) ** x);
+            return {
+              x: y,
+              t: `k = ${k}, x = ${x}: (1 + ${k / 10})^${x} = ${y}, so ×${y} Mult`,
+            };
+          },
+        },
+        {
+          id: "pw",
+          name: "Piecewise",
+          cost: 4,
+          lo: 2,
+          hi: 5,
+          d: "+10k Chips if x ≥ 2, else +2k",
+          v: "x = constant cards played",
+          f: (c, k) => {
+            const x = c.nc,
+              y = x >= 2 ? 10 * k : 2 * k;
+            return {
+              c: y,
+              t: `k = ${k}, x = ${x}; ${x} ${x >= 2 ? "≥" : "<"} 2, so +${y} Chips`,
+            };
+          },
+        },
+        {
+          id: "dist",
+          name: "Distributive",
+          cost: 5,
+          lo: 2,
+          hi: 4,
+          d: "+k(x + 1) Mult",
+          v: "x = cards with the variable",
+          f: (c, k) => {
+            const x = c.nv;
+            return {
+              m: k * (x + 1),
+              t: `k = ${k}, x = ${x}: ${k}(${x} + 1) = ${k * x} + ${k} = ${k * (x + 1)} Mult`,
+            };
+          },
+        },
+        {
+          id: "abs",
+          name: "Absolute",
+          cost: 4,
+          lo: 2,
+          hi: 4,
+          d: "+5k|x − 3| Chips",
+          v: "x = cards played",
+          f: (c, k) => {
+            const x = c.n,
+              y = 5 * k * Math.abs(x - 3);
+            return {
+              c: y,
+              t: `k = ${k}, x = ${x}: 5(${k})|${x} − 3| = ${y} Chips`,
+            };
+          },
+        },
+      ];
+      function mkQuiz(a, x) {
+        const b = R(2, 9),
+          k = R(2, 5),
+          t = R(0, 1);
+        let q, st;
+        if (a === 1) {
+          if (t) {
+            q = `x + ${b} = ${x + b}`;
+            st = [`Subtract ${b} from both sides`, `x = ${x}`];
+          } else {
+            q = `${k}x = ${k * x}`;
+            st = [`Divide both sides by ${k}`, `x = ${x}`];
+          }
+        } else if (a === 2) {
+          if (t) {
+            q = `${k}(x + ${b}) = ${k * (x + b)}`;
+            st = [`Divide by ${k}: x + ${b} = ${x + b}`, `Subtract ${b}: x = ${x}`];
+          } else {
+            q = `${k}x + ${b} = ${k * x + b}`;
+            st = [`Subtract ${b}: ${k}x = ${k * x}`, `Divide by ${k}: x = ${x}`];
+          }
+        } else if (t) {
+          q = `x² = ${x * x}, x > 0`;
+          st = ["Take the square root of both sides", `x = ${x} (the positive root)`];
+        } else {
+          const j = R(1, k - 1),
+            d = (k - j) * x + b;
+          q = `${k}x + ${b} = ${j}x + ${d}`;
+          st = [
+            `Subtract ${j}x: ${k - j}x + ${b} = ${d}`,
+            `Subtract ${b}: ${k - j}x = ${d - b}`,
+            `Divide by ${k - j}: x = ${x}`,
+          ];
+        }
+        const o = new Set([x]);
+        while (o.size < 4) {
+          const y = x + R(-3, 3);
+          if (y > 0) o.add(y);
+        }
+        const sw = (s) => s.replace(/x/g, "k");
+        return { q: sw(q), st: st.map(sw), o: shuf([...o]) };
+      }
+      const mkJ = (d, a) => {
+        const k = R(d.lo, d.hi);
+        return { ...d, k, eq: mkQuiz(a, k), ok: false, jam: false };
+      };
+      const mkShop = (jk, a) => {
+        const js = shuf(JK.filter((j) => !jk.find((o) => o.id === j.id)))
+          .slice(0, 2)
+          .map((j) => ({ k: "j", j: mkJ(j, a), cost: j.cost }));
+        return [...js, { k: "p", t: OPS[R(0, 3)], cost: 3 }];
+      };
+      const init = () => ({
+        b: 0,
+        money: 4,
+        jk: [],
+        opb: {},
+        ph: "select",
+        deck: [],
+        hand: [],
+        ex: [],
+        cn: [],
+        ac: null,
+        stock: { ...BASE },
+        X: 3,
+        hands: 4,
+        discs: 3,
+        score: 0,
+        disp: { n: "", c: 0, m: 0 },
+        ledger: [],
+        act: null,
+        busy: false,
+        shop: [],
+        cash: null,
+        sj: null,
+        pk: null,
+        msg: "",
+      });
+      function App() {
+        const [g, setG] = useState(init);
+        const set = (p) => setG((o) => ({ ...o, ...p }));
+        const bl = BL(g.b),
+          ante = Math.floor(g.b / 3) + 1;
+        const pend = (s) => g.cn.filter((o) => o === s).length,
+          rem = (s) => g.stock[s] - pend(s);
+        const startBlind = () => {
+          const d = newDeck(),
+            st = {};
+          OPS.forEach((s) => (st[s] = BASE[s] + (g.opb[s] || 0)));
+          if (bl.boss === "mist") st["×"] = 0;
+          set({
+            ph: "play",
+            sj: null,
+            jk: g.jk.map((j) => (j.jam ? { ...j, jam: false, eq: mkQuiz(ante, j.k) } : j)),
+            deck: d.slice(8),
+            hand: d.slice(0, 8),
+            ex: [],
+            cn: [],
+            ac: null,
+            stock: st,
+            X: ante === 1 ? R(2, 4) : ante === 2 ? R(3, 6) : R(4, 8),
+            hands: 4,
+            discs: bl.boss === "water" ? 0 : 3,
+            score: 0,
+            ledger: [],
+            disp: { n: "", c: 0, m: 0 },
+          });
+        };
+        const addCard = (id) => {
+          if (g.busy || g.ph !== "play" || g.ex.length >= 5) return;
+          const n = g.ex.length;
+          set({
+            ex: [...g.ex, id],
+            cn: n ? [...g.cn, null] : g.cn,
+            ac: n ? n - 1 : null,
+          });
+        };
+        const delCard = (i) => {
+          if (g.busy) return;
+          const cn = [...g.cn];
+          cn.splice(i === 0 ? 0 : i - 1, 1);
+          set({
+            ex: g.ex.filter((_, j) => j !== i),
+            cn: g.ex.length > 1 ? cn : [],
+            ac: null,
+          });
+        };
+        const putOp = (s) => {
+          if (g.busy) return;
+          let i = g.ac;
+          if (i === null) i = g.cn.findIndex((o) => !o);
+          if (i < 0 || i >= g.cn.length) return;
+          if (g.cn[i] !== s && rem(s) < 1) return;
+          const cn = [...g.cn];
+          cn[i] = s;
+          const nx = cn.findIndex((o) => !o);
+          set({ cn, ac: nx < 0 ? null : nx });
+        };
+        const discard = () => {
+          if (g.busy || !g.ex.length || g.discs < 1) return;
+          const n = g.ex.length;
+          set({
+            hand: [...g.hand.filter((c) => !g.ex.includes(c.id)), ...g.deck.slice(0, n)],
+            deck: g.deck.slice(n),
+            ex: [],
+            cn: [],
+            ac: null,
+            discs: g.discs - 1,
+          });
+        };
+        const play = () => {
+          if (g.busy || !g.ex.length || g.hands < 1 || g.cn.some((o) => !o)) return;
+          const cs = g.ex.map((id) => g.hand.find((c) => c.id === id)),
+            X = g.X,
+            n = cs.length,
+            vals = cs.map((c) => cval(c, X)),
+            ev = evalEx(vals, g.cn);
+          const str = cs.map((c, i) => lab(c) + (g.cn[i] ? ` ${g.cn[i]} ` : "")).join(""),
+            sub = vals.map((v, i) => v + (g.cn[i] ? ` ${g.cn[i]} ` : "")).join("");
+          let chips = ev.bad ? 0 : Math.max(0, Math.round(ev.res)),
+            mult = n;
+          const led = [
+            `Expression: ${str}`,
+            `Substitute x = ${X}: ${sub}`,
+            ...ev.lines,
+            ev.bad ? "Division by zero: 0 Chips" : `Chips = ${chips}${ev.res < 0 ? " (negative results score 0)" : ""}`,
+            `Mult = ${n} (one per card played)`,
+          ];
+          if (bl.boss === "flint") {
+            chips = Math.ceil(chips / 2);
+            mult = Math.ceil(mult / 2);
+            led.push(`The Flint halves them: ${chips} Chips, ${mult} Mult`);
+          }
+          const st = cs.map((c, i) => ({
+            n: `${lab(c)} = ${vals[i]}`,
+            c: vals[i],
+            m: i + 1,
+            k: c.id,
+          }));
+          let c = chips,
+            m = mult;
+          st.push({ n: "Order of operations", c, m });
+          const x = {
+            n,
+            nv: cs.filter((k) => k.t !== "c").length,
+            nc: cs.filter((k) => k.t === "c").length,
+            hands: g.hands - 1,
+            discs: g.discs,
+            jn: g.jk.length,
+          };
+          g.jk.forEach((j) => {
+            if (!j.ok) {
+              led.push(`${j.name}: k is still unknown, so it adds nothing. Solve ${j.eq.q} to power it up!`);
+              st.push({ n: `${j.name} (k = ?)`, c, m });
+              return;
+            }
+            const r = j.f(x, j.k);
+            c += r.c || 0;
+            m += r.m || 0;
+            if (r.x) m *= r.x;
+            m = r2(m);
+            led.push(`${j.name}: ${r.t}`);
+            st.push({ n: j.name, c, m });
+          });
+          const tot = Math.round(c * m);
+          led.push(`Score = ${c} × ${m} = ${tot}`);
+          set({ busy: true });
+          st.forEach((s, i) => setTimeout(() => set({ disp: { n: s.n, c: s.c, m: s.m }, act: s.k || null }), i * 520));
+          setTimeout(
+            () => {
+              const ns = g.score + tot,
+                nh = g.hands - 1,
+                stock = { ...g.stock };
+              g.cn.forEach((o) => stock[o]--);
+              const base = {
+                score: ns,
+                hand: [...g.hand.filter((k) => !g.ex.includes(k.id)), ...g.deck.slice(0, n)],
+                deck: g.deck.slice(n),
+                ex: [],
+                cn: [],
+                ac: null,
+                stock,
+                hands: nh,
+                ledger: led,
+                act: null,
+                busy: false,
+                disp: { n: "", c: 0, m: 0 },
+              };
+              if (ns >= bl.target) {
+                const ints = Math.min(5, Math.floor(g.money / 5)),
+                  lines = [
+                    [`${bl.name} reward`, bl.rew],
+                    ["Hands left × $1", nh],
+                    ["Interest ($1 per $5, max $5)", ints],
+                  ];
+                set({
+                  ...base,
+                  ph: "cash",
+                  sj: null,
+                  cash: { lines, total: bl.rew + nh + ints },
+                });
+              } else set({ ...base, ph: nh < 1 ? "lose" : "play" });
+            },
+            st.length * 520 + 300,
+          );
+        };
+        const openJ = (i) => {
+          const j = g.jk[i];
+          if (g.busy || j.ok || j.jam) return;
+          set({ sj: i, pk: null });
+        };
+        const solve = (v) => {
+          if (g.pk !== null) return;
+          const j = g.jk[g.sj],
+            ok = v === j.k;
+          set({
+            pk: v,
+            jk: g.jk.map((o, i) => (i === g.sj ? { ...o, ok, jam: !ok } : o)),
+          });
+        };
+        const cashOut = () => {
+          const money = g.money + g.cash.total;
+          if (g.b === 8) set({ ph: "win", money });
+          else
+            set({
+              money,
+              b: g.b + 1,
+              ph: "shop",
+              shop: mkShop(g.jk, Math.floor((g.b + 1) / 3) + 1),
+              msg: "",
+              sj: null,
+            });
+        };
+        const buy = (i) => {
+          const it = g.shop[i];
+          if (g.money < it.cost) return set({ msg: "Not enough money!" });
+          if (it.k === "j" && g.jk.length >= 5) return set({ msg: "Joker slots full. Sell one first." });
+          const shop = g.shop.filter((_, j) => j !== i);
+          set(
+            it.k === "j"
+              ? { money: g.money - it.cost, jk: [...g.jk, it.j], shop, msg: "" }
+              : {
+                  money: g.money - it.cost,
+                  opb: { ...g.opb, [it.t]: (g.opb[it.t] || 0) + 1 },
+                  shop,
+                  msg: "",
+                },
+          );
+        };
+        const sell = (i) =>
+          set({
+            money: g.money + Math.floor(g.jk[i].cost / 2),
+            jk: g.jk.filter((_, j) => j !== i),
+            sj: null,
+          });
+        const reroll = () =>
+          g.money < 5
+            ? set({ msg: "Reroll costs $5" })
+            : set({ money: g.money - 5, shop: mkShop(g.jk, ante), msg: "" });
+        const skip = () => set({ b: g.b + 1, money: g.money + 4 });
+        const exCards = g.ex.map((id) => g.hand.find((c) => c.id === id)).filter(Boolean);
+        let prev = { n: "", c: 0, m: 0 };
+        if (!g.busy && g.ph === "play" && exCards.length) {
+          if (g.cn.every(Boolean)) {
+            const ev = evalEx(
+              exCards.map((c) => cval(c, g.X)),
+              g.cn,
+            );
+            prev = {
+              n: ev.bad ? "÷ 0 is undefined" : `Expression = ${ev.res}`,
+              c: ev.bad ? 0 : Math.max(0, Math.round(ev.res)),
+              m: exCards.length,
+            };
+          } else prev = { n: "Fill every connector", c: 0, m: exCards.length };
+        }
+        const dp = g.busy || g.disp.n ? g.disp : prev;
+        const tile = (c, onClick) =>
+          D(
+            "pc t" + c.t + (g.act === c.id ? " act" : ""),
+            { key: c.id, onClick },
+            D("", null, lab(c)),
+            D("tl", null, c.t === "v" ? "VARIABLE" : c.t === "k" ? "COEFFICIENT" : "CONSTANT"),
+          );
+        const jokers = (shopMode) =>
+          g.jk.map((j, i) =>
+            D(
+              "jk" + (j.ok ? "" : j.jam ? " ja" : " un"),
+              { key: j.id, onClick: () => openJ(i) },
+              h("b", null, j.name),
+              D("f", null, j.ok ? j.d.replace(/k/g, j.k) : j.d),
+              D("", null, j.v),
+              D(j.ok ? "ok" : "no", null, j.ok ? `k = ${j.k} ✓` : j.jam ? "Jammed this blind!" : `Solve: ${j.eq.q}`),
+              shopMode &&
+                h(
+                  "button",
+                  {
+                    className: "bx",
+                    style: { fontSize: 12, padding: "3px 8px", marginTop: 4 },
+                    onClick: (e) => {
+                      e.stopPropagation();
+                      sell(i);
+                    },
+                  },
+                  `Sell $${Math.floor(j.cost / 2)}`,
+                ),
+            ),
+          );
+        const sv = g.sj !== null && g.jk[g.sj];
+        const solver = sv
+          ? D(
+              "pan",
+              null,
+              h("h3", null, `Calibrate ${sv.name}: solve for k`),
+              D("q", null, sv.eq.q),
+              D(
+                "ctr",
+                null,
+                sv.eq.o.map((v) =>
+                  h(
+                    "button",
+                    {
+                      key: v,
+                      className: g.pk === null ? "bp" : v === sv.k ? "bg" : v === g.pk ? "bd" : "bx",
+                      onClick: () => solve(v),
+                    },
+                    `k = ${v}`,
+                  ),
+                ),
+              ),
+              g.pk !== null &&
+                D(
+                  "ln",
+                  { style: { marginTop: 10 } },
+                  D(
+                    g.pk === sv.k ? "ok" : "no",
+                    null,
+                    g.pk === sv.k
+                      ? `Correct! ${sv.name} is online with k = ${sv.k}.`
+                      : `Not quite: k = ${sv.k}. ${sv.name} is jammed until the next blind.`,
+                  ),
+                  sv.eq.st.map((s, i) => D("", { key: i }, `${i + 1}. ${s}`)),
+                  h(
+                    "button",
+                    {
+                      className: "bx",
+                      style: { marginTop: 8 },
+                      onClick: () => set({ sj: null, pk: null }),
+                    },
+                    "Close",
+                  ),
+                ),
+            )
+          : null;
+        const side = D(
+          "",
+          null,
+          D(
+            "sb",
+            null,
+            D("bh", { style: { background: bl.col } }, bl.name),
+            D("mu", { style: { marginTop: 4 } }, "Score at least"),
+            D("num", null, bl.target),
+            D("mu", null, `Reward: ${"$".repeat(bl.rew)}`),
+            bl.boss && D("mu", { style: { color: "#ff9a8f" } }, bl.desc),
+            g.ph === "play" && D("num gold", null, `x = ${g.X}`),
+          ),
+          D("sb", null, D("mu", null, "Round score"), D("num", null, g.score)),
+          D(
+            "sb",
+            null,
+            D("mu", { style: { minHeight: 18 } }, dp.n),
+            D("cm", null, D("cb", null, dp.c || 0), "×", D("mb", null, dp.m || 0)),
+          ),
+          D(
+            "st",
+            null,
+            D("", null, D("mu", null, "Hands"), D("num", { style: { color: "var(--chip)" } }, g.hands)),
+            D("", null, D("mu", null, "Discards"), D("num", { style: { color: "var(--mult)" } }, g.discs)),
+          ),
+          g.ph === "play" &&
+            D(
+              "",
+              null,
+              D("mu", { style: { marginBottom: 2 } }, "Connectors left"),
+              D(
+                "st q4",
+                null,
+                OPS.map((s) => D("", { key: s }, D("num gold", null, s), D("", { style: { fontSize: 20 } }, rem(s)))),
+              ),
+            ),
+          D("sb", { style: { textAlign: "center" } }, D("num gold", null, `$${g.money}`)),
+          D(
+            "st",
+            null,
+            D("", null, D("mu", null, "Ante"), D("num", null, `${ante}/3`)),
+            D("", null, D("mu", null, "Deck"), D("num", null, g.deck.length)),
+          ),
+        );
+        let main;
+        const handCards = g.hand.filter((c) => !g.ex.includes(c.id));
+        if (g.ph === "select")
+          main = D(
+            "pan",
+            null,
+            h("h3", null, `Ante ${ante}: choose your blind`),
+            D(
+              "ctr",
+              { style: { alignItems: "stretch" } },
+              [0, 1, 2].map((i) => {
+                const B = BL(ante * 3 - 3 + i),
+                  cur = g.b % 3 === i,
+                  done = g.b % 3 > i;
+                return D(
+                  "bc" + (cur ? "" : " dim"),
+                  { key: i },
+                  D("bh", { style: { background: B.col } }, B.name),
+                  D("num", null, B.target),
+                  D("mu", null, B.desc),
+                  D("mu", null, `Reward ${"$".repeat(B.rew)}`),
+                  cur &&
+                    D(
+                      "ctr",
+                      { style: { marginTop: 8 } },
+                      h("button", { className: "bg", onClick: startBlind }, "Select"),
+                      i < 2 && h("button", { className: "bx", onClick: skip }, "Skip +$4"),
+                    ),
+                  done && D("mu", null, "Defeated"),
+                );
+              }),
+            ),
+            D(
+              "ln",
+              { style: { marginTop: 12 } },
+              "Cards are algebra tiles: constants (7), the variable (x) and coefficient terms (3x). Click cards to build an expression, then click each ? connector and choose an operator. Operators have limited quantities each blind, and × ÷ are always evaluated before + −. Chips = the value of your expression, Mult = cards played. Every Joker hides an unknown k: solve its equation to power it up.",
+            ),
+          );
+        else if (g.ph === "play")
+          main = D(
+            "",
+            null,
+            D(
+              "pan",
+              null,
+              h("h3", null, `Jokers ${g.jk.length}/5: click an unsolved Joker to solve its equation for k`),
+              D(
+                "jr",
+                null,
+                g.jk.length ? jokers(false) : D("mu", null, "No jokers yet. Win a blind and visit the shop."),
+              ),
+            ),
+            solver,
+            D(
+              "pan led",
+              null,
+              h("h3", null, "Algebra Ledger"),
+              g.ledger.length
+                ? g.ledger.map((l, i) => D("", { key: i }, l))
+                : D("mu", null, "Build an expression and play it to see exactly how it was evaluated."),
+            ),
+            D(
+              "pan",
+              null,
+              h("h3", null, `Expression (x = ${g.X}): click a card to remove it`),
+              D(
+                "xr",
+                null,
+                exCards.length
+                  ? exCards.map((c, i) => [
+                      tile(c, () => delCard(i)),
+                      i < g.cn.length &&
+                        h(
+                          "button",
+                          {
+                            key: "s" + i,
+                            className: "slot" + (g.ac === i ? " on" : "") + (g.cn[i] ? " set" : ""),
+                            onClick: () => !g.busy && set({ ac: i }),
+                          },
+                          g.cn[i] || "?",
+                        ),
+                    ])
+                  : D("mu", null, "Click cards in your hand to add them here, in order."),
+              ),
+              D(
+                "ctr",
+                { style: { marginTop: 8 } },
+                OPS.map((s) =>
+                  h(
+                    "button",
+                    {
+                      key: s,
+                      className: "bo opb",
+                      disabled: g.busy || g.cn.length === 0 || (rem(s) < 1 && !(g.ac !== null && g.cn[g.ac] === s)),
+                      onClick: () => putOp(s),
+                    },
+                    `${s}  ${rem(s)}`,
+                  ),
+                ),
+              ),
+            ),
+            D(
+              "hand",
+              null,
+              handCards.map((c) => tile(c, () => addCard(c.id))),
+            ),
+            D(
+              "ctr",
+              null,
+              h(
+                "button",
+                {
+                  className: "bp",
+                  disabled: g.busy || !g.ex.length || g.cn.some((o) => !o),
+                  onClick: play,
+                },
+                "Play Hand",
+              ),
+              h(
+                "button",
+                {
+                  className: "bd",
+                  disabled: g.busy || !g.ex.length || g.discs < 1,
+                  onClick: discard,
+                },
+                "Discard",
+              ),
+            ),
+          );
+        else if (g.ph === "cash")
+          main = D(
+            "",
+            null,
+            D(
+              "pan",
+              null,
+              h("h3", null, "Blind defeated!"),
+              D(
+                "ln",
+                null,
+                g.cash.lines.map((l, i) => D("", { key: i }, `${l[0]}: $${l[1]}`)),
+                D("gold", null, `Total: $${g.cash.total}`),
+              ),
+            ),
+            D("ctr", null, h("button", { className: "bo", onClick: cashOut }, g.b === 8 ? "Finish run" : "Cash Out")),
+          );
+        else if (g.ph === "shop")
+          main = D(
+            "",
+            null,
+            D(
+              "pan",
+              null,
+              h("h3", null, "Shop"),
+              D(
+                "ctr",
+                { style: { alignItems: "stretch" } },
+                g.shop.map((it, i) =>
+                  D(
+                    "bc",
+                    { key: i + (it.j ? it.j.id : it.t) },
+                    it.k === "j"
+                      ? D(
+                          "",
+                          null,
+                          D(
+                            "jk",
+                            { style: { width: "100%" } },
+                            h("b", null, it.j.name),
+                            D("f", null, it.j.d),
+                            D("", null, it.j.v),
+                            D("mu", null, "k is unknown: solve it after buying"),
+                          ),
+                        )
+                      : D(
+                          "",
+                          null,
+                          D("bh", { style: { background: "#6a5acd" } }, `Connector: ${it.t}`),
+                          D("ln", null, `+1 “${it.t}” every blind`, D("", null, OPN[it.t])),
+                        ),
+                    h(
+                      "button",
+                      {
+                        className: "bg",
+                        style: { marginTop: 8 },
+                        onClick: () => buy(i),
+                      },
+                      `Buy $${it.cost}`,
+                    ),
+                  ),
+                ),
+              ),
+              D(
+                "ctr",
+                { style: { marginTop: 10 } },
+                h("button", { className: "bo", onClick: reroll }, "Reroll $5"),
+                h("button", { className: "bd", onClick: () => set({ ph: "select" }) }, "Next Round"),
+              ),
+              g.msg && D("no", { style: { textAlign: "center", marginTop: 6 } }, g.msg),
+            ),
+            D("pan", null, h("h3", null, `Your jokers ${g.jk.length}/5`), D("jr", null, jokers(true))),
+            solver,
+          );
+        else
+          main = D(
+            "pan",
+            null,
+            h("h3", null, g.ph === "win" ? "You win!" : "Game over"),
+            D(
+              "ln",
+              null,
+              g.ph === "win"
+                ? "You cleared every blind by building expressions with variables, coefficients and constants, respecting the order of operations, and solving equations to power up your Jokers."
+                : `You scored ${g.score} of ${bl.target} on ${bl.name}. Study the ledger and try a new build.`,
+            ),
+            D(
+              "ctr",
+              { style: { marginTop: 12 } },
+              h("button", { className: "bg", onClick: () => setG(init()) }, "New Run"),
+            ),
+          );
+        return D("g", null, side, D("area", null, main));
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+    </script>
+  </body>
+</html>
